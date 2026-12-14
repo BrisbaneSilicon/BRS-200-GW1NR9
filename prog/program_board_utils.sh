@@ -27,23 +27,23 @@ print_program_board_usage () {
 print_program_board_help () {
     echo -e "${underlinef}PROGRAM_BOARD${normf}\n"
     echo -e "${boldf}NAME${normf}"
-    echo -e "\tprogram_board - program a BRS-100-GW1NR9 board its FPGA firmware\n"
+    echo -e "\tprogram_board - program a BRS-200-GW1NR9 board its FPGA firmware\n"
     echo -e "${boldf}SYNOPSIS${normf}"
     echo -e "\t${boldf}program_board${normf} ${underlinef}[OPTIONS...]${normf}\n"
     echo -e "${boldf}DESCRIPTION${normf}"
-    echo -e "\tProgram BRS-100-GW1NR9 with its variant of the BRS-100-GW1NR9 FPGA firmware."
+    echo -e "\tProgram BRS-200-GW1NR9 with its variant of the BRS-200-GW1NR9 FPGA firmware."
     echo -e "\tAlternatively, query supported target boards and options.\n"
     echo -e "${boldf}OPTIONS${normf}"
     echo -e "\t${boldf}-h, --help${normf}\n\t\tDisplay this help and exit.\n"
     echo -e "\t${boldf}-d, --list_default_target${normf}\n\t\tList the default build target.\n"
-    echo -e "\t${boldf}-c, --clean_target_prior${normf}\n\t\tClean BRS-100-GW1NR9 build prior to building and programming the BRS-100-GW1NR9 board.\n"
+    echo -e "\t${boldf}-c, --clean_target_prior${normf}\n\t\tClean BRS-200-GW1NR9 build prior to building and programming the BRS-200-GW1NR9 board.\n"
     echo -e "\t${boldf}-f, --program_flash${normf}\n\t\tProgram embedded flash (default is SRAM).\n"
-    echo -e "\t${boldf}-m, --custom_bitfile${normf} CUSTOM_BITFILE_FULLPATH\n\t\tProgram BRS-100-GW1NR9 with custom bitfile CUSTOM_BITFILE_FULLPATH.\n"
+    echo -e "\t${boldf}-m, --custom_bitfile${normf} CUSTOM_BITFILE_FULLPATH\n\t\tProgram BRS-200-GW1NR9 with custom bitfile CUSTOM_BITFILE_FULLPATH.\n"
     echo -e "\t${boldf}-l, --list_supported_targets${normf}\n\t\tList supported build targets and exit.\n"
     echo -e "\t${boldf}-s, --check_if_target_supported${normf}\n\t\tPrint supported status of provided target board and exit.\n"
     echo -e "\t${boldf}-b, --check_if_target_built${normf}\n\t\tPrint firmware built status of provided target board and exit.\n"
     echo -e "\t${boldf}-t, --custom_target_device${normf} CUSTOM_TARGET\n\t\tInstead of the default target, target 'CUSTOM_TARGET'.\n"
-    echo -e "\t${boldf}-o, --open_fpga_loader${normf}\n\t\tProgram the BRS-100-GW1NR9 using 'openFPGALoader' instead of the GoWIN toolchain.\n"
+    echo -e "\t${boldf}-o, --open_fpga_loader${normf}\n\t\tProgram the BRS-200-GW1NR9 using 'openFPGALoader' instead of the GoWIN toolchain.\n"
     echo -e "${boldf}AUTHOR${normf}"
     echo -e "\tWritten by Craig Haywood\n"
     echo -e "${boldf}COPYRIGHT${normf}"
@@ -301,8 +301,8 @@ device speed_grade program_flash use_open_fpga_loader"
 
         if [ "$platform" == "gowin" ]; then
             if [ $6 == "true" ]; then
-                echo "Program command line: '$open_fpga_loader_bin -b brs-100-gw1nr9 $ofl_prog_switch $bitstream_fullpath'"
-                $open_fpga_loader_bin -b brs-100-gw1nr9 $ofl_prog_switch $bitstream_fullpath
+                echo "Program command line: '$open_fpga_loader_bin -b brs-200-gw1nr9 $ofl_prog_switch $bitstream_fullpath'"
+                $open_fpga_loader_bin -b brs-200-gw1nr9 $ofl_prog_switch $bitstream_fullpath
             else
                 speed_grade_category=${speed_grade:0:1}
 
@@ -340,8 +340,8 @@ device speed_grade program_flash custom_bitfile_fullpath use_open_fpga_loader"
     fi
     if [ "$platform" == "gowin" ]; then
         if [ $7 == "true" ]; then
-            echo "Program command line: '$open_fpga_loader_bin -b brs-100-gw1nr9 $ofl_prog_switch $6'"
-            $open_fpga_loader_bin -b brs-100-gw1nr9 $ofl_prog_switch $6
+            echo "Program command line: '$open_fpga_loader_bin -b brs-200-gw1nr9 $ofl_prog_switch $6'"
+            $open_fpga_loader_bin -b brs-200-gw1nr9 $ofl_prog_switch $6
         else
             speed_grade_category=${speed_grade:0:1}
 

@@ -5,7 +5,7 @@ if {$argc < 6} {
 set platform                        "gowin"
 set target_part                     "GW1NR-9"
 
-set root_folder                     "BRS-100-GW1NR9"
+set root_folder                     "BRS-200-GW1NR9"
 set proj_folder                     "proj"
 set common_folder                   "common"
 set foreign_folder                  "foreign"

@@ -84,9 +84,9 @@ check_target_supported_for_platform_exit_on_failure() {
 
 embedded_logic_analyzer=0
 board_demonstration=0
-pushbutton_reset=1
+pushbutton_reset=0
 uart_baud=115200
-target=BRS-100-GW1NR9
+target=BRS-200-GW1NR9
 test_string="abcdefghijklmnopqrstuvwxyz123456"
 test_string_len=32
 test_string_was_provided=0
@@ -169,8 +169,8 @@ while [ $# -gt 0 ]; do
             uart_baud=$2
             shift 2
             ;;
-        -r|--disable_pushbutton_reset)
-            pushbutton_reset=0
+        -r|--enable_pushbutton_reset)
+            pushbutton_reset=1
             shift 1
             ;;
         -b|--board_demonstration)

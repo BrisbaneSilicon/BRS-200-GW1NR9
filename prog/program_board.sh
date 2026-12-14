@@ -1,12 +1,12 @@
 #!/bin/bash
 
-# Script to program target board with BRS-100-GW1NR9 FPGA bitstream.
+# Script to program target board with BRS-200-GW1NR9 FPGA bitstream.
 # See 'print_program_board_help'.
 
 source program_board_globals.sh
 source program_board_utils.sh
 
-target_board=BRS-100-GW1NR9
+target_board=BRS-200-GW1NR9
 program_flash=false
 use_open_fpga_loader=false
 

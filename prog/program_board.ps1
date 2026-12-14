@@ -63,16 +63,16 @@ $ValidJtagFrequencies = @(
 function Show-Help {
     Write-Host "${underlinef}PROGRAM_BOARD${normf}`n"
     Write-Host "${boldf}NAME${normf}"
-    Write-Host "`tprogram_board - program a BRS-100-GW1NR9 board with FPGA firmware`n"
+    Write-Host "`tprogram_board - program a BRS-200-GW1NR9 board with FPGA firmware`n"
     Write-Host "${boldf}SYNOPSIS${normf}"
     Write-Host "`t${boldf}program_board${normf} ${underlinef}[OPTIONS...]${normf}`n"
     Write-Host "${boldf}DESCRIPTION${normf}"
-    Write-Host "`tProgram the BRS-100-GW1NR9 board via JTAG using programmer_cli.exe."
+    Write-Host "`tProgram the BRS-200-GW1NR9 board via JTAG using programmer_cli.exe."
     Write-Host "`tIf firmware is not yet built, automatically triggers a build first.`n"
     Write-Host "${boldf}OPTIONS${normf}"
     Write-Host "`t${boldf}-h, -help${normf}`n`t`tDisplay this help and exit.`n"
     Write-Host "`t${boldf}-d, -list_default_target${normf}`n`t`tList the default build target.`n"
-    Write-Host "`t${boldf}-c, -clean_target_prior${normf}`n`t`tClean TARGET_BOARD build prior to building and programming the BRS-100-GW1NR9 board.`n"
+    Write-Host "`t${boldf}-c, -clean_target_prior${normf}`n`t`tClean TARGET_BOARD build prior to building and programming the BRS-200-GW1NR9 board.`n"
     Write-Host "`t${boldf}-f, -update_flash_only${normf} MCS_FILE_FULLPATH`n`t`tUpdate TARGET_BOARD flash with provided MCS_FILE_FULLPATH. (not implemented on Windows)`n"
     Write-Host "`t${boldf}-m, -custom_bitfile${normf} CUSTOM_BITFILE_FULLPATH`n`t`tProgram TARGET_BOARD with custom bitfile CUSTOM_BITFILE_FULLPATH.`n"
     Write-Host "`t${boldf}-l, -list_supported_targets${normf}`n`t`tList supported build targets and exit.`n"
@@ -139,11 +139,11 @@ if ($UpdateFlashOnly) {
 }
 
 if ($CustomTarget) {
-    if ($CustomTarget -eq "BRS-100-GW1NR9") {
+    if ($CustomTarget -eq "BRS-200-GW1NR9") {
         Write-Host "Target '$CustomTarget' is already the default target - continuing."
     } else {
         Write-Host "ERROR: Target '$CustomTarget' is not supported."
-        Write-Host "       Only 'BRS-100-GW1NR9' is supported in this version."
+        Write-Host "       Only 'BRS-200-GW1NR9' is supported in this version."
         exit 1
     }
 }
@@ -160,7 +160,7 @@ if ($JtagFrequency) {
 }
 
 # ---- PROJECT SETTINGS ----
-$ProjectName    = "BRS-100-GW1NR9"
+$ProjectName    = "BRS-200-GW1NR9"
 
 # ---- -d / -list_default_target ----
 # print the default target board name and exit.
@@ -263,7 +263,7 @@ if ($CustomBitfile) {
 }
 
 # ---- -b / -check_if_target_built ----
-# matches Linux format: "Target 'BRS-100-GW1NR9' firmware built status: true/false"
+# matches Linux format: "Target 'BRS-200-GW1NR9' firmware built status: true/false"
 if ($CheckIfTargetBuilt) {
     if (Test-Path $DefaultFsFile) {
         Write-Host "Target '$ProjectName' firmware built status: true"
@@ -399,7 +399,7 @@ if (-not $CustomBitfile) {
 # operation_index 5 = embFlash Erase,Program (matches Linux build.sh behaviour)
 Write-Host ""
 Write-Host "====================================="
-Write-Host " BRS-100-GW1NR9 Windows Programmer"
+Write-Host " BRS-200-GW1NR9 Windows Programmer"
 Write-Host "====================================="
 Write-Host "Device    : $DeviceArg"
 Write-Host "Cable     : $CableDisplayName (cable-index $CableIndex, location $cableLocation - JTAG)"

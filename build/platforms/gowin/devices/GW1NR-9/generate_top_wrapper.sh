@@ -75,18 +75,12 @@ module autogen_top_wrapper #(
 ) (
     input                               pad_clk_27Mhz,
 
-    input   [2:1]                       pad_user_buttons_n,
-    inout   [6:1]                       pad_leds_n,
+    input                               pad_user_button_n,
+    output                              pad_led_n,
+
     input                               pad_ser_rx,
     output                              pad_ser_tx,
-    inout   [32:1]                      pad_io,
-        // NOTE: Indexed to patch PIN
-        // numbers...
-
-    output                              pad_flash_clk,
-    output                              pad_flash_csb,
-    inout                               pad_flash_mosi,
-    inout                               pad_flash_miso,
+    inout   [55:0]                      pad_io,
 
     // NOTE: these ports are needed,
     // or the PSRAM IP will not
@@ -124,8 +118,6 @@ localparam CS_WIDTH         = 2;
 
     reg                         [11:0]                  i_millisecond_counter;
 
-    reg                         [31:0]                  i_io;
-
     reg                                                 i_jtag_activity;
 
     reg                                                 i_uart_tx_valid;
@@ -142,23 +134,13 @@ localparam CS_WIDTH         = 2;
     reg                                                 i_ram_valid;
     reg                                                 i_ram_ready;
 
-    reg                         [31:0]                  i_flash_cfg_addr;
-    reg                         [31:0]                  i_flash_cfg_wdata;
-    reg                         [3:0]                   i_flash_cfg_wstrb;
-    reg                         [31:0]                  i_flash_cfg_rdata;
-    reg                                                 i_flash_cfg_valid;
-    reg                                                 i_flash_cfg_ready;
-
-    reg                         [31:0]                  i_flash_xip_addr;
-    reg                         [31:0]                  i_flash_xip_wdata;
-    reg                         [3:0]                   i_flash_xip_wstrb;
-    reg                         [31:0]                  i_flash_xip_rdata;
-    reg                                                 i_flash_xip_valid;
-    reg                                                 i_flash_xip_ready;
-
     reg [5:0]                                           i_top_leds;
     reg [5:0]                                           i_user_leds;
     reg [5:0]                                           i_ela_leds;
+
+    reg [96:1]                                          i_io;
+        // NOTE: Indexed to match Castellated I/O
+        // numbering...
 
 
     // ----------------------------------------------
@@ -176,16 +158,10 @@ localparam CS_WIDTH         = 2;
 
         .clk_27Mhz                  (pad_clk_27Mhz),
 
-        .user_pushbutton0_n         (pad_user_buttons_n[1]),
-        .user_pushbutton1_n         (pad_user_buttons_n[2]),
+        .user_pushbutton_n          (pad_user_button_n),
         .uart_rx                    (pad_ser_rx),
         .uart_tx                    (pad_ser_tx),
         .leds                       (i_top_leds),
-
-        .flash_clk                  (pad_flash_clk),
-        .flash_csb                  (pad_flash_csb),
-        .flash_mosi                 (pad_flash_mosi),
-        .flash_miso                 (pad_flash_miso),
 
         .psram_ck                   (O_psram_ck),
         .psram_ck_n                 (O_psram_ck_n),
@@ -220,21 +196,7 @@ localparam CS_WIDTH         = 2;
         .ram_wstrb                  (i_ram_wstrb),
         .ram_rdata                  (i_ram_rdata),
         .ram_valid                  (i_ram_valid),
-        .ram_ready                  (i_ram_ready),
-
-        .flash_cfg_addr             (i_flash_cfg_addr),
-        .flash_cfg_wdata            (i_flash_cfg_wdata),
-        .flash_cfg_wstrb            (i_flash_cfg_wstrb),
-        .flash_cfg_rdata            (i_flash_cfg_rdata),
-        .flash_cfg_valid            (i_flash_cfg_valid),
-        .flash_cfg_ready            (i_flash_cfg_ready),
-
-        .flash_xip_addr             (i_flash_xip_addr),
-        .flash_xip_wdata            (i_flash_xip_wdata),
-        .flash_xip_wstrb            (i_flash_xip_wstrb),
-        .flash_xip_rdata            (i_flash_xip_rdata),
-        .flash_xip_valid            (i_flash_xip_valid),
-        .flash_xip_ready            (i_flash_xip_ready)
+        .ram_ready                  (i_ram_ready)
     );
 
 
@@ -271,21 +233,7 @@ localparam CS_WIDTH         = 2;
                 .ram_wstrb          (i_ram_wstrb),
                 .ram_rdata          (i_ram_rdata),
                 .ram_valid          (i_ram_valid),
-                .ram_ready          (i_ram_ready),
-
-                .flash_cfg_addr     (i_flash_cfg_addr),
-                .flash_cfg_wdata    (i_flash_cfg_wdata),
-                .flash_cfg_wstrb    (i_flash_cfg_wstrb),
-                .flash_cfg_rdata    (i_flash_cfg_rdata),
-                .flash_cfg_valid    (i_flash_cfg_valid),
-                .flash_cfg_ready    (i_flash_cfg_ready),
-
-                .flash_xip_addr     (i_flash_xip_addr),
-                .flash_xip_wdata    (i_flash_xip_wdata),
-                .flash_xip_wstrb    (i_flash_xip_wstrb),
-                .flash_xip_rdata    (i_flash_xip_rdata),
-                .flash_xip_valid    (i_flash_xip_valid),
-                .flash_xip_ready    (i_flash_xip_ready)
+                .ram_ready          (i_ram_ready)
             );
 
         end else begin
@@ -304,7 +252,7 @@ localparam CS_WIDTH         = 2;
 
                 .leds               (i_user_leds),
 
-                .io                 (pad_io),
+                .io                 (i_io),
 
                 .uart_tx_valid      (i_uart_tx_valid),
                 .uart_tx_ready      (i_uart_tx_ready),
@@ -318,21 +266,7 @@ localparam CS_WIDTH         = 2;
                 .ram_wstrb          (i_ram_wstrb),
                 .ram_rdata          (i_ram_rdata),
                 .ram_valid          (i_ram_valid),
-                .ram_ready          (i_ram_ready),
-
-                .flash_cfg_addr     (i_flash_cfg_addr),
-                .flash_cfg_wdata    (i_flash_cfg_wdata),
-                .flash_cfg_wstrb    (i_flash_cfg_wstrb),
-                .flash_cfg_rdata    (i_flash_cfg_rdata),
-                .flash_cfg_valid    (i_flash_cfg_valid),
-                .flash_cfg_ready    (i_flash_cfg_ready),
-
-                .flash_xip_addr     (i_flash_xip_addr),
-                .flash_xip_wdata    (i_flash_xip_wdata),
-                .flash_xip_wstrb    (i_flash_xip_wstrb),
-                .flash_xip_rdata    (i_flash_xip_rdata),
-                .flash_xip_valid    (i_flash_xip_valid),
-                .flash_xip_ready    (i_flash_xip_ready)
+                .ram_ready          (i_ram_ready)
             );
 
         end
@@ -361,7 +295,7 @@ localparam CS_WIDTH         = 2;
                     i_buttons   <= 0;
                 end else begin
                     i_counter   <= i_counter + 1'b1;
-                    i_buttons   <= ~pad_user_buttons_n;
+                    i_buttons   <= { 1'b0, ~pad_user_button_n };
                 end
             end
 
@@ -420,7 +354,7 @@ localparam CS_WIDTH         = 2;
                 end
 
                 i_ela_leds[2]   <= i_buttons[1];
-                i_ela_leds[5:3] <= i_io[2:0];
+                i_ela_leds[5:3] <= i_io[3:1];
 
                 if (i_sysclk_resetn == 1'b0) begin
                     i_ela_leds <= 0;
@@ -441,18 +375,25 @@ localparam CS_WIDTH         = 2;
     generate
         if(BOARD_DEMONSTRATION) begin
 
-            assign pad_io[15:1]     = 'z;
-            assign pad_io[32:16]    = i_io[15:0];
+            reg user_button;
+            reg user_button_d1;
 
             always @(posedge i_sysclk) begin
-                i_io[15:0] <= pad_io[16:1];
+                if (i_millisecond_tick == 1'b1) begin
+                    user_button     <= ~pad_user_button_n;
+                    user_button_d1  <= user_button;
+
+                    if (user_button == 1'b1 && user_button_d1 == 1'b0) begin
+                        i_io <= { i_io[95:1], i_io[96] };
+                    end
+                end
 
                 if (i_sysclk_resetn == 1'b0) begin
-                    i_io <= 0;
+                    i_io <= 1;
                 end
             end
 
-            assign pad_leds_n = ~i_top_leds[4:0];
+            assign pad_led_n = &(~i_top_leds[4:0]);
                 // NOTE:
                 //          led[5] : Unused
                 //          led[4] : Pin Activity
@@ -465,6 +406,7 @@ localparam CS_WIDTH         = 2;
 
             assign pad_io = 'z;
 
+/*
             always @(posedge i_sysclk) begin
                 i_io <= pad_io;
 
@@ -472,8 +414,9 @@ localparam CS_WIDTH         = 2;
                     i_io <= 0;
                 end
             end
+*/
 
-            assign pad_leds_n = ~i_ela_leds;
+            assign pad_led_n = &(~i_ela_leds);
                 // NOTE:
                 //          led[5:3] : GPIO 3 - 1
                 //          led[2]   : Button 2
@@ -482,9 +425,74 @@ localparam CS_WIDTH         = 2;
 
         end else begin
 
-            assign pad_leds_n = ~i_user_leds;
+            assign pad_led_n = &(~i_user_leds);
 
         end
     endgenerate
+
+
+    // ----------------------------------------------
+    //  Pin Mapping
+    // ----------------------------------------------
+
+    // NOTE: map 'pad_io' (linear indexing) to 'i_io' (indexing
+    // matches Castellated I/O numbering)
+
+    assign pad_io[0] = i_io[1];
+    assign pad_io[1] = i_io[2];
+    assign pad_io[2] = i_io[3];
+    assign pad_io[3] = i_io[4];
+    assign pad_io[4] = i_io[5];
+    assign pad_io[5] = i_io[7];
+    assign pad_io[6] = i_io[8];
+    assign pad_io[7] = i_io[9];
+    assign pad_io[8] = i_io[10];
+    assign pad_io[9] = i_io[11];
+    assign pad_io[10] = i_io[13];
+    assign pad_io[11] = i_io[14];
+    assign pad_io[12] = i_io[15];
+    assign pad_io[13] = i_io[16];
+    assign pad_io[14] = i_io[17];
+    assign pad_io[15] = i_io[30];
+    assign pad_io[16] = i_io[31];
+    assign pad_io[17] = i_io[33];
+    assign pad_io[18] = i_io[34];
+    assign pad_io[19] = i_io[35];
+    assign pad_io[20] = i_io[37];
+    assign pad_io[21] = i_io[38];
+    assign pad_io[22] = i_io[39];
+    assign pad_io[23] = i_io[51];
+    assign pad_io[24] = i_io[52];
+    assign pad_io[25] = i_io[53];
+    assign pad_io[26] = i_io[55];
+    assign pad_io[27] = i_io[56];
+    assign pad_io[28] = i_io[57];
+    assign pad_io[29] = i_io[58];
+    assign pad_io[30] = i_io[59];
+    assign pad_io[31] = i_io[61];
+    assign pad_io[32] = i_io[62];
+    assign pad_io[33] = i_io[63];
+    assign pad_io[34] = i_io[64];
+    assign pad_io[35] = i_io[66];
+    assign pad_io[36] = i_io[68];
+    assign pad_io[37] = i_io[69];
+    assign pad_io[38] = i_io[70];
+    assign pad_io[39] = i_io[71];
+    assign pad_io[40] = i_io[72];
+    assign pad_io[41] = i_io[75];
+    assign pad_io[42] = i_io[76];
+    assign pad_io[43] = i_io[77];
+    assign pad_io[44] = i_io[78];
+    assign pad_io[45] = i_io[79];
+    assign pad_io[46] = i_io[81];
+    assign pad_io[47] = i_io[82];
+    assign pad_io[48] = i_io[83];
+    assign pad_io[49] = i_io[84];
+    assign pad_io[50] = i_io[85];
+    assign pad_io[51] = i_io[88];
+    assign pad_io[52] = i_io[89];
+    assign pad_io[53] = i_io[90];
+    assign pad_io[54] = i_io[91];
+    assign pad_io[55] = i_io[92];
 
 endmodule" >> $build_artifacts_directory"/"$top_wrapper_filename

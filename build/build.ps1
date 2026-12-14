@@ -13,7 +13,7 @@ param (
     [Alias('uart_baud')]
     [int]$u             = 115200,
 
-    [Alias('disable_pushbutton_reset')]
+    [Alias('enable_pushbutton_reset')]
     [switch]$r,
 
     [Alias('help')]
@@ -108,11 +108,11 @@ if ($h) {
 
     Write-Host "${underlinef}BUILD${normf}`n"
     Write-Host "${boldf}NAME${normf}"
-    Write-Host "`tbuild - build the BRS-100-GW1NR9 FPGA firmware`n"
+    Write-Host "`tbuild - build the BRS-200-GW1NR9 FPGA firmware`n"
     Write-Host "${boldf}SYNOPSIS${normf}"
     Write-Host "`t${boldf}build${normf} [OPTIONS...]`n"
     Write-Host "${boldf}DESCRIPTION${normf}"
-    Write-Host "`tBuild or query build options for the BRS-100-GW1NR9 FPGA firmware.`n"
+    Write-Host "`tBuild or query build options for the BRS-200-GW1NR9 FPGA firmware.`n"
     Write-Host "${boldf}OPTIONS${normf}"
     Write-Host "${boldf}    Generic Program Information${normf}"
     Write-Host "`t${boldf}-h, -help${normf}`n`t`tDisplay this help and exit.`n"
@@ -123,7 +123,7 @@ if ($h) {
     Write-Host "`t${boldf}-y, -list_supported_system_clock_frequencies${normf}`n`t`tList supported system clock frequencies and exit.`n"
     Write-Host "${boldf}    Build Related${normf}"
     Write-Host "`t${boldf}-u, -uart_baud${normf} ${underlinef}UART_BAUD${normf}`n`t`tSet user comms baud rate (default 115200).`n"
-    Write-Host "`t${boldf}-r, -disable_pushbutton_reset${normf}`n`t`tDisable pushbutton 1 as hard reset.`n"
+    Write-Host "`t${boldf}-r, -enable_pushbutton_reset${normf}`n`t`tDisable pushbutton 1 as hard reset.`n"
     Write-Host "`t${boldf}-b, -board_demonstration${normf}`n`t`tPerform build of board demonstration bitstream.`n"
     Write-Host "`t${boldf}-o, -custom_test_string${normf} ${underlinef}TEST_STRING${normf}`n`t`tSet board demonstration SRAM/HRAM/Flash test payload (1-32 printable ASCII chars, no slash in custom strings). Requires -b.`n"
     Write-Host "`t${boldf}-e, -embedded_logic_analyzer${normf}`n`t`tInclude an Embedded Logic Analyzer (fpgacapZero) in the bitstream.`n"
@@ -394,7 +394,7 @@ if ($LASTEXITCODE -ne 0) {
 # ---- RUN THE BUILD ----
 Write-Host ""
 Write-Host "====================================="
-Write-Host " BRS-100-GW1NR9 Windows Build"
+Write-Host " BRS-200-GW1NR9 Windows Build"
 Write-Host "====================================="
 Write-Host "Repo     : $RepoRoot"
 Write-Host "Platform : $Platform"
@@ -469,8 +469,8 @@ if ($LASTEXITCODE -eq 0) {
         Write-Host " BUILD SUCCESS"
         Write-Host "====================================="
 
-        $fsSource = "$ArtifactsDir\BRS-100-GW1NR9.fs"
-        $fsDest   = "$WindowsOutputDir\BRS-100-GW1NR9.fs"
+        $fsSource = "$ArtifactsDir\BRS-200-GW1NR9.fs"
+        $fsDest   = "$WindowsOutputDir\BRS-200-GW1NR9.fs"
 
         if (Test-Path $fsSource) {
             Write-Host ".fs file ready at: $fsSource"

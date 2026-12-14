@@ -78,7 +78,7 @@ localparam [7:0]                        UART_CR             = 8'h0D;
 localparam [7:0]                        UART_LF             = 8'h0A;
 localparam reg  [UART_TX_BUF_BITS-1:0]  RST_SCRN            = {"\033[2J\033[3J\033[0;0H",
                                                                {(UART_TX_BUF_CHARS-RST_SCRN_CHARS){8'h00}}};
-localparam reg  [UART_TX_BUF_BITS-1:0]  BEGIN_MSG           = {"BOARD: BRS-100-GW1NR9",
+localparam reg  [UART_TX_BUF_BITS-1:0]  BEGIN_MSG           = {"BOARD: BRS-200-GW1NR9",
                                                                {(UART_TX_BUF_CHARS-BEGIN_MSG_CHARS){8'h00}}};
 
 `define UART_TX_BUF_BYTE(_idx) i_uart_tx_buf[UART_TX_BUF_BITS-1 - ((_idx) * 8) -: 8]

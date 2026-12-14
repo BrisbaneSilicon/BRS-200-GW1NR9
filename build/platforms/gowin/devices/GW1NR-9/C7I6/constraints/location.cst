@@ -2,83 +2,87 @@
 
 IO_LOC  "pad_clk_27Mhz"         52;
 
-IO_LOC  "pad_user_buttons_n[1]" 3;
-IO_LOC  "pad_user_buttons_n[2]" 4;
+IO_LOC  "pad_user_button_n"     4;
 
 IO_LOC  "pad_ser_tx"            17;
 IO_LOC  "pad_ser_rx"            18;
 
-IO_LOC  "pad_leds_n[1]"         16;
-IO_LOC  "pad_leds_n[2]"         15;
-IO_LOC  "pad_leds_n[3]"         14;
-IO_LOC  "pad_leds_n[4]"         13;
-IO_LOC  "pad_leds_n[5]"         11;
-IO_LOC  "pad_leds_n[6]"         10;
+IO_LOC  "pad_led_n"             27;
 
-# J5
-IO_LOC  "pad_io[1]"             25;
-IO_LOC  "pad_io[2]"             26;
-IO_LOC  "pad_io[3]"             27;
-IO_LOC  "pad_io[4]"             28;
-IO_LOC  "pad_io[5]"             29;
-IO_LOC  "pad_io[6]"             30;
-IO_LOC  "pad_io[7]"             33;
+IO_LOC  "pad_io[0]"             42;
+IO_LOC  "pad_io[1]"             41;
+IO_LOC  "pad_io[2]"             40;
+IO_LOC  "pad_io[3]"             39;
+IO_LOC  "pad_io[4]"             38;
+IO_LOC  "pad_io[5]"             37;
+IO_LOC  "pad_io[6]"             36;
+IO_LOC  "pad_io[7]"             35;
 IO_LOC  "pad_io[8]"             34;
-IO_LOC  "pad_io[9]"             35;
-IO_LOC  "pad_io[10]"            36;
-IO_LOC  "pad_io[11]"            37;
-IO_LOC  "pad_io[12]"            38;
-IO_LOC  "pad_io[13]"            39;
-IO_LOC  "pad_io[14]"            40;
-IO_LOC  "pad_io[15]"            41;
-IO_LOC  "pad_io[16]"            42;
+IO_LOC  "pad_io[9]"             33;
+IO_LOC  "pad_io[10]"            32;
+IO_LOC  "pad_io[11]"            31;
+IO_LOC  "pad_io[12]"            30;
+IO_LOC  "pad_io[13]"            29;
+IO_LOC  "pad_io[14]"            28;
+IO_LOC  "pad_io[15]"            25;
+IO_LOC  "pad_io[16]"            26;
+IO_LOC  "pad_io[17]"            10;
+IO_LOC  "pad_io[18]"            11;
+IO_LOC  "pad_io[19]"            13;
+IO_LOC  "pad_io[20]"            14;
+IO_LOC  "pad_io[21]"            15;
+IO_LOC  "pad_io[22]"            16;
+IO_LOC  "pad_io[23]"            86;
+IO_LOC  "pad_io[24]"            85;
+IO_LOC  "pad_io[25]"            84;
+IO_LOC  "pad_io[26]"            83;
+IO_LOC  "pad_io[27]"            82;
+IO_LOC  "pad_io[28]"            81;
+IO_LOC  "pad_io[29]"            80;
+IO_LOC  "pad_io[30]"            79;
+IO_LOC  "pad_io[31]"            77;
+IO_LOC  "pad_io[32]"            76;
+IO_LOC  "pad_io[33]"            75;
+IO_LOC  "pad_io[34]"            74;
+IO_LOC  "pad_io[35]"            73;
+IO_LOC  "pad_io[36]"            72;
+IO_LOC  "pad_io[37]"            71;
+IO_LOC  "pad_io[38]"            70;
+IO_LOC  "pad_io[39]"            69;
+IO_LOC  "pad_io[40]"            68;
+IO_LOC  "pad_io[41]"            63;
+IO_LOC  "pad_io[42]"            62;
+IO_LOC  "pad_io[43]"            61;
+IO_LOC  "pad_io[44]"            60;
+IO_LOC  "pad_io[45]"            59;
+IO_LOC  "pad_io[46]"            57;
+IO_LOC  "pad_io[47]"            56;
+IO_LOC  "pad_io[48]"            55;
+IO_LOC  "pad_io[49]"            54;
+IO_LOC  "pad_io[50]"            53;
+IO_LOC  "pad_io[51]"            51;
+IO_LOC  "pad_io[52]"            50;
+IO_LOC  "pad_io[53]"            49;
+IO_LOC  "pad_io[54]"            48;
+IO_LOC  "pad_io[55]"            47;
+    # NOTE: see 'Pin Mapping' section of the top wrapper
+    # for the mapping from these pads to a register whose
+    # I/O numbering matches the castellated I/O numbering...
 
-# J6
-IO_LOC  "pad_io[17]"            77;
-IO_LOC  "pad_io[18]"            76;
-IO_LOC  "pad_io[19]"            75;
-IO_LOC  "pad_io[20]"            74;
-IO_LOC  "pad_io[21]"            73;
-IO_LOC  "pad_io[22]"            72;
-IO_LOC  "pad_io[23]"            71;
-IO_LOC  "pad_io[24]"            70;
-IO_LOC  "pad_io[25]"            69;
-IO_LOC  "pad_io[26]"            68;
-IO_LOC  "pad_io[27]"            57;
-IO_LOC  "pad_io[28]"            56;
-IO_LOC  "pad_io[29]"            55;
-IO_LOC  "pad_io[30]"            54;
-IO_LOC  "pad_io[31]"            53;
-IO_LOC  "pad_io[32]"            51;
-
-IO_LOC  "pad_flash_clk"         59;
-IO_LOC  "pad_flash_csb"         60;
-IO_LOC  "pad_flash_mosi"        61;
-IO_LOC  "pad_flash_miso"        62;
 
 
 ######################### Configuration #########################
 
 IO_PORT "pad_clk_27Mhz"             IO_TYPE=LVCMOS33    PULL_MODE=UP;
 
-IO_PORT "pad_user_buttons_n[1]"                         PULL_MODE=UP;
-IO_PORT "pad_user_buttons_n[2]"                         PULL_MODE=UP;
+IO_PORT "pad_user_button_n"                             PULL_MODE=UP;
 
 IO_PORT "pad_ser_tx"                IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
 IO_PORT "pad_ser_rx"                IO_TYPE=LVCMOS33    PULL_MODE=UP;
 
-IO_PORT "pad_flash_csb"             IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_flash_clk"             IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_flash_miso"            IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_flash_mosi"            IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
+IO_PORT "pad_led_n"                 IO_TYPE=LVCMOS33    PULL_MODE=UP    DRIVE=8;
 
-IO_PORT "pad_leds_n[1]"                                 PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_leds_n[2]"                                 PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_leds_n[3]"                                 PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_leds_n[4]"                                 PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_leds_n[5]"                                 PULL_MODE=UP    DRIVE=8;
-IO_PORT "pad_leds_n[6]"                                 PULL_MODE=UP    DRIVE=8;
-
+IO_PORT "pad_io[0]"                 IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[1]"                 IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[2]"                 IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[3]"                 IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
@@ -95,19 +99,42 @@ IO_PORT "pad_io[13]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[14]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[15]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[16]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[17]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[18]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[19]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[20]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[21]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[22]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[23]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[24]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[25]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[26]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[27]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[28]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[29]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
-IO_PORT "pad_io[30]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[17]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[18]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[19]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[20]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[21]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[22]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[23]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[24]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[25]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[26]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[27]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[28]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[29]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[30]"                IO_TYPE=LVCMOS18    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[31]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
 IO_PORT "pad_io[32]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[33]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[34]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[35]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[36]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[37]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[38]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[39]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[40]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[41]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[42]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[43]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[44]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[45]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[46]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[47]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[48]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[49]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[50]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[51]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[52]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[53]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[54]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;
+IO_PORT "pad_io[55]"                IO_TYPE=LVCMOS33    PULL_MODE=DOWN  DRIVE=8;

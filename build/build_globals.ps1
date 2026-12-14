@@ -139,7 +139,7 @@ if (-not (Test-SupportedPlatform $Platform)) {
 }
 
 # ---- PROJECT NAME ----
-$ProjectName        = "BRS-100-GW1NR9"
+$ProjectName        = "BRS-200-GW1NR9"
 
 # ---- CHIP SETTINGS FROM CSV ----
 if (-not (Test-Path $DevicesCsvPath)) {

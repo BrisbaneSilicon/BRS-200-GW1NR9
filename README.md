@@ -1,8 +1,8 @@
 
-# BRS-100-GW1NR9
+# BRS-200-GW1NR9
 
 
-Example project for the [BRS-100-GW1NR9](https://brisbanesilicon.com.au/devboards/brs-100-gw1nr9) FPGA development board by [BrisbaneSilicon](https://brisbanesilicon.com.au/).
+Example project for the [BRS-200-GW1NR9](https://brisbanesilicon.com.au/devboards/brs-200-gw1nr9) FPGA development board by [BrisbaneSilicon](https://brisbanesilicon.com.au/).
 <br><br>
 
 ## Table of Contents
@@ -29,9 +29,9 @@ Example project for the [BRS-100-GW1NR9](https://brisbanesilicon.com.au/devboard
 
 ## Overview
 
-This project allows the user to build an FPGA bitstream and program it onto the [BRS-100-GW1NR9](https://brisbanesilicon.com.au/devboards/brs-100-gw1nr9) FPGA development board.
+This project allows the user to build an FPGA bitstream and program it onto the [BRS-200-GW1NR9](https://brisbanesilicon.com.au/devboards/brs-200-gw1nr9) FPGA development board.
 
-The project can be built in [board demonstration](#board-demonstration) mode, which demonstrates the hardware functionality offered by the BRS-100-GW1NR9.
+The project can be built in [board demonstration](#board-demonstration) mode, which demonstrates the hardware functionality offered by the BRS-200-GW1NR9.
 
 It can also be extended by the user to include their custom, application-specific, RTL modules.
 
@@ -58,14 +58,14 @@ Fulfill the below prerequisites.
 4. A free license for GOWIN EDA. See section [License Setup](#license-setup) below.
 5. A copy of this repository.
    - Launch a terminal program.
-   - Navigate to the directory in which you wish to host the BRS-100-GW1NR9 repository.
-   - `git clone https://github.com/BrisbaneSilicon/BRS-100-GW1NR9.git`<br>
+   - Navigate to the directory in which you wish to host the BRS-200-GW1NR9 repository.
+   - `git clone https://github.com/BrisbaneSilicon/BRS-200-GW1NR9.git`<br>
 
 ### Other
 
-1. On Linux, an FTDI driver is required to communicate with the BRS-100-GW1NR9 via UART. On most Linux distributions they are part of the default installation of the OS (sudo modprobe ftdi_sio), however you may need to install the driver from [here](https://ftdichip.com/drivers/vcp-drivers/).
-2. If you want to program the BRS-100-GW1NR9 via the 'program.ps1' script on Windows (or probe an ELA, see section [Embedded Logic Analyzer](#embedded-logic-analyzer)) you will need to utilize the WINUSB driver (instead of an FTDI driver). To install WINUSB for the BRS-100-GW1NR9 on Windows, see section [WINUSB Setup](#winusb-setup).
-3. If you wish to use an FTDI driver with the BRS-100-GW1NR9 on Windows (i.e. no requirement for ELA usage), see section [FTDI Setup](#ftdi-setup). 
+1. On Linux, an FTDI driver is required to communicate with the BRS-200-GW1NR9 via UART. On most Linux distributions they are part of the default installation of the OS (sudo modprobe ftdi_sio), however you may need to install the driver from [here](https://ftdichip.com/drivers/vcp-drivers/).
+2. If you want to program the BRS-200-GW1NR9 via the 'program.ps1' script on Windows (or probe an ELA, see section [Embedded Logic Analyzer](#embedded-logic-analyzer)) you will need to utilize the WINUSB driver (instead of an FTDI driver). To install WINUSB for the BRS-200-GW1NR9 on Windows, see section [WINUSB Setup](#winusb-setup).
+3. If you wish to use an FTDI driver with the BRS-200-GW1NR9 on Windows (i.e. no requirement for ELA usage), see section [FTDI Setup](#ftdi-setup).
 
 <br>
 
@@ -129,7 +129,7 @@ A list of public GOWIN EDA license servers is below. These are community reporte
 ```bash
 export LD_LIBRARY_PATH=/opt/Gowin/Gowin_V1.9.12_linux/IDE/lib
 ```
-2. Prior to programing the BRS-100-GW1NR9 board, add `<GOWIN IDE install directory>/Programmer/bin/` to your PATH. For example:
+2. Prior to programing the BRS-200-GW1NR9 board, add `<GOWIN IDE install directory>/Programmer/bin/` to your PATH. For example:
 ```bash
 export PATH=$PATH:/opt/Gowin/Gowin_V1.9.12_linux/Programmer/bin/
 ```
@@ -193,12 +193,12 @@ Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
 
 ## Build
 
-After fulfilling all of the prerequisites, and initializing your build environment, you are ready to build the BRS-100-GW1NR9 firmware! Simply perform the following:
+After fulfilling all of the prerequisites, and initializing your build environment, you are ready to build the BRS-200-GW1NR9 firmware! Simply perform the following:
 
 ### Linux
 
 ```bash
-cd <BRS-100-GW1NR9 repository directory>/BRS-100-GW1NR9/build
+cd <BRS-200-GW1NR9 repository directory>/BRS-200-GW1NR9/build
 ./build.sh
 ```
 
@@ -237,14 +237,14 @@ Use `.\build.ps1 -h` to view the full set of supported command line arguments. T
 
 ## Program
 
-After building the BRS-100-GW1NR9 firmware you are ready to program it to the board! It is worth noting that this stage also programs the internal non-volatile bitstream flash, so your firmware will auto-load after board power on! <br><br>After plugging the board into your PC via the USB-C cable, simply perform the following:
+After building the BRS-200-GW1NR9 firmware you are ready to program it to the board! It is worth noting that this stage also programs the internal non-volatile bitstream flash, so your firmware will auto-load after board power on! <br><br>After plugging the board into your PC via the USB-C cable, simply perform the following:
 
 ### Linux
 
 The '\<this repository directory>' is the directory in which you performed Step (4) of [prerequisites](#prerequisites) - i.e. the directory in which you cloned this repository.
 
 ```bash
-cd <this repository directory>/BRS-100-GW1NR9/prog
+cd <this repository directory>/BRS-200-GW1NR9/prog
 ./program_board.sh
 ```
 <br>
@@ -253,7 +253,7 @@ That's all there is to it!
 <br>
 
 > [!NOTE]
-> The 'program' script will trigger a build the BRS-100-GW1NR9 firmware (with no command line customization arguments) if it detects it hasn't already been built.
+> The 'program' script will trigger a build the BRS-200-GW1NR9 firmware (with no command line customization arguments) if it detects it hasn't already been built.
 <br>
 
 Again, the program script supports various customizations via command line arguments. To view the full set of supported command line arguments, simply perform the following:
@@ -267,12 +267,12 @@ The most commonly used are listed below.
 
 | Program Argument | Description |
 | :----------: | :----------: |
-| -f, --program_flash | Program the BRS-100-GW1NR9 embedded Flash, as opposed to the SRAM (default). |
+| -f, --program_flash | Program the BRS-200-GW1NR9 embedded Flash, as opposed to the SRAM (default). |
 | -d, --list_default_target | List the default build target. |
-| -c, --clean_target_prior | Clean TARGET build prior to building and programming the BRS-100-GW1NR9 board. |
+| -c, --clean_target_prior | Clean TARGET build prior to building and programming the BRS-200-GW1NR9 board. |
 | -b, --check_if_target_built | Print firmware built status of provided target board and exit. |
 | -t, --custom_target_device CUSTOM_TARGET | Instead of the default target, target 'CUSTOM_TARGET'. |
-| -o, --open_fpga_loader CUSTOM_TARGET | Program the BRS-100-GW1NR9 using 'openFPGALoader' instead of the GoWIN toolchain (Linux only). |
+| -o, --open_fpga_loader CUSTOM_TARGET | Program the BRS-200-GW1NR9 using 'openFPGALoader' instead of the GoWIN toolchain (Linux only). |
 <br>
 
 > [!WARNING]
@@ -286,7 +286,7 @@ The most commonly used are listed below.
 > [!WARNING]
 > On some flavors of Linux, the user must call the 'programmer_cli' binary (utilized by 'program_board.sh') with sudo priviledges, for example:
 > ```bash
-> sudo /opt/Gowin/Gowin_V1.9.12_linux/Programmer/bin/programmer_cli --device GW1NR-9C --operation_index 5 -f /<path to repo>/BRS-100-GW1NR9/build/platforms/gowin/devices/GW1NR-9/C7I6/output/.artifacts/BRS-100-GW1NR9.fs
+> sudo /opt/Gowin/Gowin_V1.9.12_linux/Programmer/bin/programmer_cli --device GW1NR-9C --operation_index 5 -f /<path to repo>/BRS-200-GW1NR9/build/platforms/gowin/devices/GW1NR-9/C7I6/output/.artifacts/BRS-200-GW1NR9.fs
 > ```
 
 ### Windows
@@ -318,7 +318,7 @@ For more detailed windows troubleshooting steps, see TROUBLESHOOTING.txt.
 `programmer_cli.exe` is killed automatically. You shouldn't need to manually kill it in Task Manager.
 <br><br>
 > [!NOTE]
-> If you use GOWIN EDA or GOWIN Programmer to flash the BRS-100-GW1NR9, ensure that you connect to the board with 'using ftd2xx driver' unselected:
+> If you use GOWIN EDA or GOWIN Programmer to flash the BRS-200-GW1NR9, ensure that you connect to the board with 'using ftd2xx driver' unselected:
 
 ![Alt text](img/programmer_connection_settings.png)
 
@@ -328,7 +328,7 @@ For more detailed windows troubleshooting steps, see TROUBLESHOOTING.txt.
 
 ### Linux
 
-This project can be built in 'board demonstration' mode to showcase the various hardware features (GPIO, UART, PSRAM - although as of 12/2025 not all features are demonstrated, see [roadmap](https://github.com/BrisbaneSilicon/BRS-100-GW1NR9?tab=readme-ov-file#roadmap)). To run the board demonstration firmware, build the firmware with the '-b' command line argument (below) and then program the board as per [program](#program).<br>
+This project can be built in 'board demonstration' mode to showcase the various hardware features (GPIO, UART, PSRAM - although as of 12/2025 not all features are demonstrated, see [roadmap](https://github.com/BrisbaneSilicon/BRS-200-GW1NR9?tab=readme-ov-file#roadmap)). To run the board demonstration firmware, build the firmware with the '-b' command line argument (below) and then program the board as per [program](#program).<br>
 ```bash
 ./build.sh -b
 ```
@@ -340,7 +340,7 @@ sudo tio -b 115200 /dev/ttyUSB1 --output-delay 20
 ```
 Next, reset the board by pressing pushbutton one (the pushbutton closest to Pin 1). The terminal should clear and then print out something similar to the following:
 ```bash
-BOARD: BRS-100-GW1NR9
+BOARD: BRS-200-GW1NR9
 FW: a19a286|2026-06-27 19:08:24
 SRAM TEST: / 
   W @0000: 'abcdefghijklmnopqrstuvwxyz123456'
@@ -363,7 +363,7 @@ The 'FW' tag can be described as follows:<br>
 ```
 <br>
 
-So I built commit SHA ID [c2ce822](https://github.com/BrisbaneSilicon/BRS-100-GW1NR9/commit/c2ce822baf2d6a4d22435ef2df5be94f321e9bb4), with no local changes, on the __12/09/2025__ at approximately __3:30pm__. Note, there may be more printed, see [roadmap](#roadmap).<br><br>
+So I built commit SHA ID [c2ce822](https://github.com/BrisbaneSilicon/BRS-200-GW1NR9/commit/c2ce822baf2d6a4d22435ef2df5be94f321e9bb4), with no local changes, on the __12/09/2025__ at approximately __3:30pm__. Note, there may be more printed, see [roadmap](#roadmap).<br><br>
 In board demonstration mode, the state of GPIO<1..16> (the demonstration firmware configures these pins as inputs) will be reflected on GPIO<17..32> (the demonstration firmware configures these pins as outputs). For example, GPIO17 will reflect the state of GPIO1. To test this, simply connect GPIO1 alternatively to VCC or GND (both next to GPIO32) and monitor GPIO17 on your oscilloscope or multimeter.
 
 See the table below for details on the meaning of the LEDs for the '-d' build switch (overrides the '-e' switch for LED behaviour).
@@ -389,7 +389,7 @@ Then program it:
 Connect a serial terminal (e.g. PuTTY, Tera Term) to the board's UART at **115200 baud**. Press pushbutton 1 (the pushbutton closest to Pin 1) to reset the board. The terminal should print something like:
 
 ```
-BOARD: BRS-100-GW1NR9
+BOARD: BRS-200-GW1NR9
 FW: 70fbdfa|2026-06-26 14:16:46
 SRAM TEST: /
   W @0000: 'abcdefghijklmnopqrstuvwxyz123456'
@@ -491,15 +491,15 @@ See the table below for details on the meaning of the LEDs for the '-e' build sw
 
 ## Development
 
-Extending the project with your custom firmware is quite straightforward, simply modify the __user.sv__ file (located in \<BRS-100-GW1NR9 repository directory>/BRS-100-GW1NR9/proj/common/systemverilog/). You can also instantiate your own Systemverilog or VHDL modules, but ensure you add them to the appropriate build script file __synth.tcl__ ('scripts' directories).
+Extending the project with your custom firmware is quite straightforward, simply modify the __user.sv__ file (located in \<BRS-200-GW1NR9 repository directory>/BRS-200-GW1NR9/proj/common/systemverilog/). You can also instantiate your own Systemverilog or VHDL modules, but ensure you add them to the appropriate build script file __synth.tcl__ ('scripts' directories).
 
-Further information related to user development with the BRS-100-GW1NR9 is detailed official documentation, see section [documentation](#documentation) below.
+Further information related to user development with the BRS-200-GW1NR9 is detailed official documentation, see section [documentation](#documentation) below.
 
 <br>
 
 ## Documentation
 
-Official documentation for the BRS-100-GW1NR9 is available [here](https://brisbanesilicon.com.au/docs/BRS-100-GW1NR9_Datasheet.pdf).
+Official documentation for the BRS-200-GW1NR9 is available [here](https://brisbanesilicon.com.au/docs/BRS-200-GW1NR9_Datasheet.pdf).
 
 <br>
 
@@ -509,13 +509,13 @@ This section details the installation and setup of external requirements / tools
 
 ### WINUSB Setup
 
-To install the WINUSB driver for the BRS-100-GW1NR9 on Windows, perform the below steps.
+To install the WINUSB driver for the BRS-200-GW1NR9 on Windows, perform the below steps.
 
 1. Download and install the latest version of the Zadig utility [here](https://zadig.akeo.ie/). If that link is broken, use the version in this repository (under foreign/zadig).
-2. Connect the BRS-100-GW1NR9 to your PC.
+2. Connect the BRS-200-GW1NR9 to your PC.
 3. Run Zadig as Administrator.
 4. From the top menu, click 'Options' and check 'List All Devices'.
-5. Select 'BRS-100-GW1NR9 (Interface 0)' from the drop down.
+5. Select 'BRS-200-GW1NR9 (Interface 0)' from the drop down.
 6. Click 'Replace Driver' as per the below image.
 
 ![Alt text](img/zadig.png)
@@ -588,7 +588,7 @@ OpenOCD, the Open On-Chip Debugger, is used to connect fpgacapZero to the ELA (E
 
 To install OpenOCD, simply follow the OS-specific instructions [here](https://github.com/openocd-org/openocd/#installing-openocd). Alternatively, if you are on Windows you can download a binary from [here](https://openocd.org/pages/getting-openocd.html). 
 
-To connect OpenOCD to the BRS-100-GW1NR9, ensure it is plugged into the PC and then run the terminal command(s) below.
+To connect OpenOCD to the BRS-200-GW1NR9, ensure it is plugged into the PC and then run the terminal command(s) below.
 
 ```
 cd <this repository directory>
@@ -620,7 +620,7 @@ To install fpgacapZero, simply follow [OpenOCD Setup](#openocd-setup) and then t
 
 The LiteX framework provides a convenient and efficient infrastructure to create FPGA Cores/SoCs, to explore various digital design architectures and create [full FPGA based systems](https://github.com/enjoy-digital/litex/wiki/Projects).
 
-To run LiteX on the BRS-100-GW1NR9, perform the steps below (note that some of the initial steps are covered by the 'Quick start guide' [here](https://github.com/enjoy-digital/litex/wiki/Projects))
+To run LiteX on the BRS-200-GW1NR9, perform the steps below (note that some of the initial steps are covered by the 'Quick start guide' [here](https://github.com/enjoy-digital/litex/wiki/Projects))
 
 1. Ensure you are running Linux, preferably Ubuntu.
 2. Ensure you have completed the steps in [Getting Started](#getting-started).
@@ -644,17 +644,17 @@ PATH=$PATH:<GoWIN Install Directory>/Programmer/bin/
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/Gowin/Gowin_V1.9.12_linux/IDE/lib/
 export LD_PRELOAD=/lib/x86_64-linux-gnu/libfreetype.so:/lib/x86_64-linux-gnu/libz.so.1
 ```
-8. Attempt to build the BRS-100-GW1NR9 target:
+8. Attempt to build the BRS-200-GW1NR9 target:
 ```bash
 cd litex-boards/litex_boards/targets/
 python brisbaneSilicon_brs_100_gw1nr9.py --build
 ```
-9. If that fails, you will need to copy [this](https://github.com/BrisbaneSilicon/BRS-100-GW1NR9/tree/public/foreign/litex/hyperram.patch) patch to \<LiteX Install Directory>/litex/litex/soc/software/libbase/
+9. If that fails, you will need to copy [this](https://github.com/BrisbaneSilicon/BRS-200-GW1NR9/tree/public/foreign/litex/hyperram.patch) patch to \<LiteX Install Directory>/litex/litex/soc/software/libbase/
 10. Apply it (below) and repeat Step 7.
 ```bash
 patch < hyperram.patch
 ```
-11. Next, flash the bitstream and BIOS to the BRS-100-GW1NR9:
+11. Next, flash the bitstream and BIOS to the BRS-200-GW1NR9:
 ```bash
 python brisbaneSilicon_brs_100_gw1nr9.py --flash --prog-kit gowin
 ```
@@ -664,8 +664,8 @@ programmer_cli --device GW1NR-9C --fsFile <LiteX Install Directory>/litex-boards
 programmer_cli --device GW1NR-9C --spiaddr 0x00000 --fsFile <LiteX Install Directory>/litex-boards/litex_boards/targets/build/brisbaneSilicon_brs_100_gw1nr9/software/bios/bios.bin --cable-index 1 --operation_index 36
 ```
 13. Note, if either of the previous two steps failed, you might still have the FTDI driver loaded. Unload it via `sudo rmmod ftdi_sio`.
-14. The LEDs of the BRS-100-GW1NR9 should now be flashing as per a set pattern.
-15. Connect to UART1 of the BRS-100-GW1NR9 as per [Board Demonstration](https://github.com/BrisbaneSilicon/BRS-100-GW1NR9#board-demonstration), and press Button 1 to restart the board.
+14. The LEDs of the BRS-200-GW1NR9 should now be flashing as per a set pattern.
+15. Connect to UART1 of the BRS-200-GW1NR9 as per [Board Demonstration](https://github.com/BrisbaneSilicon/BRS-200-GW1NR9#board-demonstration), and press Button 1 to restart the board.
 16. You should see something similar to the following:
     
 ![Alt text](img/litex.png)

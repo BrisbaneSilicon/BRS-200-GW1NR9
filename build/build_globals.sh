@@ -3,7 +3,7 @@
 # Constants
 
 project_root_dir=$(git rev-parse --show-toplevel)
-project_name="BRS-100-GW1NR9"
+project_name="BRS-200-GW1NR9"
 build_folder="build"
 platforms_folder="platforms"
 foreign_folder="foreign"
@@ -16,7 +16,7 @@ build_dir="${project_root_dir}/${build_folder}"
 # Build related constants
 
 build_script="build.sh"
-build_project_name="BRS-100-GW1NR9"
+build_project_name="BRS-200-GW1NR9"
     # REVISIT: should be platform dependent
 
 # Platform related constants

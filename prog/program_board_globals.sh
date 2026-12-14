@@ -13,7 +13,7 @@ clean_target_build_option="--clean"
 default_target_build_option="--default_target"
 
 project_root_dir=$(git rev-parse --show-toplevel)
-project_name="BRS-100-GW1NR9"
+project_name="BRS-200-GW1NR9"
 program_folder="prog"
 foreign_folder="foreign"
 scripts_folder="scripts"

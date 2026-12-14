@@ -1,4 +1,4 @@
-TROUBLESHOOTING - BRS-100-GW1NR9 Windows Programming
+TROUBLESHOOTING - BRS-200-GW1NR9 Windows Programming
 =====================================================
 
 INTERMITTENT FREEZE DURING PROGRAMMING

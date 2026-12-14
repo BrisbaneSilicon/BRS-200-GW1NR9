@@ -36,18 +36,12 @@ module top #(
 
     input                       clk_27Mhz,
 
-    input                       user_pushbutton0_n,
-    input                       user_pushbutton1_n,
+    input                       user_pushbutton_n,
 
     input                       uart_rx,
     output                      uart_tx,
 
     output  reg [5:0]           leds,
-
-    output                      flash_clk,
-    output                      flash_csb,
-    inout                       flash_mosi,
-    inout                       flash_miso,
 
     output  [CS_WIDTH-1:0]      psram_ck,
     output  [CS_WIDTH-1:0]      psram_ck_n,
@@ -84,21 +78,7 @@ module top #(
     input       [3:0]           ram_wstrb,
     output  reg [31:0]          ram_rdata,
     input                       ram_valid,
-    output  reg                 ram_ready,
-
-    input       [31:0]          flash_cfg_addr,
-    input       [31:0]          flash_cfg_wdata,
-    input       [3:0]           flash_cfg_wstrb,
-    output  reg [31:0]          flash_cfg_rdata,
-    input                       flash_cfg_valid,
-    output  reg                 flash_cfg_ready,
-
-    input       [31:0]          flash_xip_addr,
-    input       [31:0]          flash_xip_wdata,
-    input       [3:0]           flash_xip_wstrb,
-    output  reg [31:0]          flash_xip_rdata,
-    input                       flash_xip_valid,
-    output  reg                 flash_xip_ready
+    output  reg                 ram_ready
 );
 localparam int DQ_WIDTH         = 16;
 localparam int CS_WIDTH         = 2;
@@ -134,27 +114,6 @@ localparam int UART_DIVIDER     = (CLK_FREQUENCY_HZ / UART_BAUD)-1;
     reg     [0:0] [31:0]    i_mbus_sram_rdata;
     wire    [0:0]           i_mbus_sram_valid;
     reg     [0:0]           i_mbus_sram_ready;
-
-    wire    [31:0]          i_mbus_spimemcfg_addr;
-    wire    [31:0]          i_mbus_spimemcfg_wdata;
-    wire    [3:0]           i_mbus_spimemcfg_wstrb;
-    reg     [31:0]          i_mbus_spimemcfg_rdata;
-    wire                    i_mbus_spimemcfg_valid;
-    reg                     i_mbus_spimemcfg_ready;
-
-    reg     [31:0]          i_mbus_saxisce_spimemcfg_addr;
-    reg     [31:0]          i_mbus_saxisce_spimemcfg_wdata;
-    reg     [3:0]           i_mbus_saxisce_spimemcfg_wstrb;
-    reg     [31:0]          i_mbus_saxisce_spimemcfg_rdata;
-    reg                     i_mbus_saxisce_spimemcfg_valid;
-    reg                     i_mbus_saxisce_spimemcfg_ready;
-
-    wire    [31:0]          i_mbus_spimemxip_addr;
-    wire    [31:0]          i_mbus_spimemxip_wdata;
-    wire    [3:0]           i_mbus_spimemxip_wstrb;
-    reg     [31:0]          i_mbus_spimemxip_rdata;
-    wire                    i_mbus_spimemxip_valid;
-    reg                     i_mbus_spimemxip_ready;
 
 
     // ----------------------------------------------
@@ -221,84 +180,6 @@ localparam int UART_DIVIDER     = (CLK_FREQUENCY_HZ / UART_BAUD)-1;
         .IO_psram_dq            (psram_dq),
         .O_psram_reset_n        (psram_reset_n),
         .O_psram_cs_n           (psram_cs_n)
-    );
-
-
-    // NOTE: Flash
-    // ------------
-
-    generate
-        if (CLK_FREQUENCY_HZ == 51000000 || CLK_FREQUENCY_HZ == 66000000) begin
-            always @(posedge i_sysclk) begin
-                if(i_soft_reset_n == 1'b0) begin
-                    i_sysclk_ce <= 0;
-                end else begin
-                    i_sysclk_ce <= ~i_sysclk_ce;
-                end
-            end
-        end
-        if (CLK_FREQUENCY_HZ == 75000000 || CLK_FREQUENCY_HZ == 81000000 || CLK_FREQUENCY_HZ == 87000000) begin
-            always @(posedge i_sysclk) begin
-                if(i_soft_reset_n == 1'b0) begin
-                    i_sysclk_ce          <= 0;
-                    i_sysclk_ce_counter  <= 0;
-                end else begin
-                    // defaults
-                    i_sysclk_ce          <= 1'b0;
-                    i_sysclk_ce_counter  <= i_sysclk_ce_counter + 1;
-
-                    if (i_sysclk_ce_counter == 2'b10) begin
-                        i_sysclk_ce          <= 1'b1;
-                        i_sysclk_ce_counter  <= 0;
-                    end
-                end
-            end
-        end
-    endgenerate
-
-    axis_bus_to_axis_bus_ce saxisce_spimemcfg_inst (
-        .clk                (i_sysclk),
-        .clk_resetn         (i_soft_reset_n),
-
-        .saxis_valid        (i_mbus_spimemcfg_valid),
-        .saxis_addr         (i_mbus_spimemcfg_addr),
-        .saxis_wdata        (i_mbus_spimemcfg_wdata),
-        .saxis_wstrb        (i_mbus_spimemcfg_wstrb),
-        .saxis_ready        (i_mbus_spimemcfg_ready),
-        .saxis_rdata        (i_mbus_spimemcfg_rdata),
-
-        .maxis_ce           (i_sysclk_ce),
-        .maxis_valid        (i_mbus_saxisce_spimemcfg_valid),
-        .maxis_addr         (i_mbus_saxisce_spimemcfg_addr),
-        .maxis_wdata        (i_mbus_saxisce_spimemcfg_wdata),
-        .maxis_wstrb        (i_mbus_saxisce_spimemcfg_wstrb),
-        .maxis_ready        (i_mbus_saxisce_spimemcfg_ready),
-        .maxis_rdata        (i_mbus_saxisce_spimemcfg_rdata)
-    );
-
-    flash_memory flash_memory_inst (
-        .clk                (i_sysclk),
-        .resetn             (i_soft_reset_n),
-
-        .flash_mem_addr     (i_mbus_spimemxip_addr),
-        .flash_mem_wdata    (i_mbus_spimemxip_wdata),
-        .flash_mem_wstrb    (i_mbus_spimemxip_wstrb),
-        .flash_mem_rdata    (i_mbus_spimemxip_rdata),
-        .flash_mem_valid    (i_mbus_spimemxip_valid),
-        .flash_mem_ready    (i_mbus_spimemxip_ready),
-
-        .flash_cfg_ce       (i_sysclk_ce),
-        .flash_cfg_addr     (i_mbus_saxisce_spimemcfg_addr),
-        .flash_cfg_wdata    (i_mbus_saxisce_spimemcfg_wdata),
-        .flash_cfg_wstrb    (i_mbus_saxisce_spimemcfg_wstrb),
-        .flash_cfg_rdata    (i_mbus_saxisce_spimemcfg_rdata),
-        .flash_cfg_valid    (i_mbus_saxisce_spimemcfg_valid),
-        .flash_cfg_ready    (i_mbus_saxisce_spimemcfg_ready),
-
-        .flash_csb          (flash_csb),
-        .flash_clk          (flash_clk),
-        .flash_mosi         (flash_mosi),
-        .flash_miso         (flash_miso)
     );
 
 
@@ -393,7 +274,7 @@ localparam int UART_DIVIDER     = (CLK_FREQUENCY_HZ / UART_BAUD)-1;
 
     generate
         if (PUSHBUTTON0_AS_RESET) begin
-            assign i_soft_rstn_p3 = i_sysclk_power_on_resetn & user_pushbutton0_n;
+            assign i_soft_rstn_p3 = i_sysclk_power_on_resetn & user_pushbutton_n;
         end else begin
             assign i_soft_rstn_p3 = i_sysclk_power_on_resetn;
         end
@@ -476,21 +357,5 @@ localparam int UART_DIVIDER     = (CLK_FREQUENCY_HZ / UART_BAUD)-1;
     assign ram_rdata             = i_mbus_sram_rdata[0];
     assign i_mbus_sram_valid[0] = ram_valid;
     assign ram_ready             = i_mbus_sram_ready[0];
-
-    // Flash config
-    assign i_mbus_spimemcfg_addr  = flash_cfg_addr;
-    assign i_mbus_spimemcfg_wdata = flash_cfg_wdata;
-    assign i_mbus_spimemcfg_wstrb = flash_cfg_wstrb;
-    assign flash_cfg_rdata         = i_mbus_spimemcfg_rdata;
-    assign i_mbus_spimemcfg_valid = flash_cfg_valid;
-    assign flash_cfg_ready         = i_mbus_spimemcfg_ready;
-
-    // Flash XIP
-    assign i_mbus_spimemxip_addr  = flash_xip_addr;
-    assign i_mbus_spimemxip_wdata = flash_xip_wdata;
-    assign i_mbus_spimemxip_wstrb = flash_xip_wstrb;
-    assign flash_xip_rdata         = i_mbus_spimemxip_rdata;
-    assign i_mbus_spimemxip_valid = flash_xip_valid;
-    assign flash_xip_ready         = i_mbus_spimemxip_ready;
 
 endmodule

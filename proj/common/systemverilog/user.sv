@@ -35,7 +35,7 @@ module user (
 
     output  reg [5:0]   leds,
 
-    inout       [31:0]  io,
+    inout       [95:0]  io,
 
     output  reg         uart_tx_valid,
     input               uart_tx_ready,
@@ -51,21 +51,7 @@ module user (
     output  reg [3:0]   ram_wstrb,
     input       [31:0]  ram_rdata,
     output  reg         ram_valid,
-    input               ram_ready,
-
-    output  reg [31:0]  flash_cfg_addr,
-    output  reg [31:0]  flash_cfg_wdata,
-    output  reg [3:0]   flash_cfg_wstrb,
-    input       [31:0]  flash_cfg_rdata,
-    output  reg         flash_cfg_valid,
-    input               flash_cfg_ready,
-
-    output  reg [31:0]  flash_xip_addr,
-    output  reg [31:0]  flash_xip_wdata,
-    output  reg [3:0]   flash_xip_wstrb,
-    input       [31:0]  flash_xip_rdata,
-    output  reg         flash_xip_valid,
-    input               flash_xip_ready
+    input               ram_ready
 );
 
 
@@ -73,7 +59,7 @@ module user (
     //  Implementation
     // ----------------------------------------------
 
-    assign io = 32'hzzzz_zzzz;
+    assign io = 'z;
 
     always @(posedge sysclk) begin
         uart_tx_valid   <= 1'b0;
@@ -84,16 +70,6 @@ module user (
         ram_addr        <= 32'd0;
         ram_wdata       <= 32'd0;
         ram_wstrb       <= 4'd0;
-
-        flash_cfg_valid <= 1'b0;
-        flash_cfg_addr  <= 32'd0;
-        flash_cfg_wdata <= 32'd0;
-        flash_cfg_wstrb <= 4'd0;
-
-        flash_xip_valid <= 1'b0;
-        flash_xip_addr  <= 32'd0;
-        flash_xip_wdata <= 32'd0;
-        flash_xip_wstrb <= 4'd0;
 
         if (second_tick) begin
             leds <= ~leds;
