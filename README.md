@@ -350,11 +350,6 @@ HYPERRAM TEST: /
   W @8000: 'abcdefghijklmnopqrstuvwxyz123456'
   R @8000: 'abcdefghijklmnopqrstuvwxyz123456'
 HRAM demo... pass
-Testing Flash ID... pass
-FLASH TEST: / 
-  W @010000: 'abcdefghijklmnopqrstuvwxyz123456'
-  R @010000: 'abcdefghijklmnopqrstuvwxyz123456'
-FLASH demo... pass
 ```
 
 The 'FW' tag can be described as follows:<br>
